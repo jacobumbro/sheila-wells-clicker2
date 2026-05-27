@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sheila Wells Clicker</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+overflow:hidden;
+height:100vh;
+background:url("https://i.ibb.co/0VhZh1YG/background.png");
+background-size:cover;
+background-position:center;
+display:flex;
+justify-content:center;
+align-items:center;
+color:white;
+}
+
+/* Overlay */
+
+body::before{
+content:"";
+position:absolute;
+inset:0;
+background:rgba(0,0,0,0.45);
+z-index:-1;
+}
+
+/* Main */
+
+.game{
+width:100%;
+height:100vh;
+display:flex;
+}
+
+/* Left */
+
+.left{
+flex:1;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+gap:20px;
+position:relative;
+}
+
+/* Title */
+
+.title{
+font-size:56px;
+font-weight:bold;
+color:yellow;
+text-shadow:
+0 0 10px yellow,
+0 0 20px orange,
+0 0 40px yellow;
+animation:glow 2s infinite alternate;
+text-align:center;
+}
+
+@keyframes glow{
+from{
+transform:scale(1);
+}
+to{
+transform:scale(1.03);
+}
+}
+
+/* Counter */
+
+.counter{
+font-size:42px;
+background:rgba(0,0,0,0.6);
+padding:15px 35px;
+border-radius:20px;
+border:4px solid yellow;
+box-shadow:0 0 25px yellow;
+}
+
+/* Face */
+
+.face{
+width:340px;
+height:340px;
+border-radius:50%;
+overflow:hidden;
+cursor:pointer;
+border:8px solid yellow;
+box-shadow:0 0 45px yellow;
+transition:0.08s;
+position:relative;
+}
+
+.face:hover{
+transform:scale(1.02);
+}
+
+.face:active{
+transform:scale(0.92);
+}
+
+.face img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+/* Particles */
+
+.particle{
+position:absolute;
+font-size:30px;
+font-weight:bold;
+pointer-events:none;
+color:yellow;
+text-shadow:0 0 10px black;
+animation:floatUp 1s forwards;
+z-index:999;
+}
+
+@keyframes floatUp{
+0%{
+opacity:1;
+transform:translateY(0);
+}
+100%{
+opacity:0;
+transform:translateY(-130px);
+}
+}
+
+/* Shop */
+
+.shop{
+width:430px;
+background:rgba(0,0,0,0.78);
+backdrop-filter:blur(6px);
+padding:20px;
+overflow-y:auto;
+border-left:5px solid yellow;
+}
+
+.shop h2{
+font-size:42px;
+text-align:center;
+margin-bottom:20px;
+color:yellow;
+text-shadow:0 0 15px yellow;
+}
+
+/* Upgrades */
+
+.upgrade{
+background:#2d2d2d;
+padding:18px;
+border-radius:18px;
+margin-bottom:18px;
+border:3px solid #666;
+opacity:0.45;
+transition:0.2s;
+cursor:pointer;
+}
+
+.upgrade.unlocked{
+opacity:1;
+border-color:yellow;
+background:#444;
+}
+
+.upgrade.unlocked:hover{
+transform:scale(1.03);
+box-shadow:0 0 20px yellow;
+}
+
+.upgrade h3{
+font-size:28px;
+margin-bottom:6px;
+}
+
+.upgrade p{
+font-size:19px;
+}
+
+/* Sparkles */
+
+.spark{
+position:absolute;
+width:10px;
+height:10px;
+background:yellow;
+border-radius:50%;
+opacity:0.6;
+animation:sparkFloat linear infinite;
+}
+
+@keyframes sparkFloat{
+0%{
+transform:translateY(100vh) scale(0);
+opacity:0;
+}
+50%{
+opacity:1;
+}
+100%{
+transform:translateY(-120vh) scale(1.8);
+opacity:0;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="game">
+
+<!-- LEFT -->
+
+<div class="left">
+
+<div class="title">
+⚡ SHEILA WELLS CLICKER ⚡
+</div>
+
+<div class="counter">
+SW: <span id="score">0</span>
+</div>
+
+<div class="counter">
+AUTO SW/s: <span id="autoScore">0</span>
+</div>
+
+<div class="face" id="faceButton">
+
+<img
+id="faceImage"
+src="https://i.ibb.co/ccCDjSQs/image-1.png"
+>
+
+</div>
+
+</div>
+
+<!-- SHOP -->
+
+<div class="shop">
+
+<h2>⚡ Upgrades ⚡</h2>
+
+<!-- CLICK UPGRADES -->
+
+<div class="upgrade" id="u1">
+<h3>Pikachu Tap</h3>
+<p>+1 SW per click</p>
+<p>Cost: 25 SW</p>
+</div>
+
+<div class="upgrade" id="u2">
+<h3>Thunder Fingers</h3>
+<p>+5 SW per click</p>
+<p>Cost: 100 SW</p>
+</div>
+
+<div class="upgrade" id="u3">
+<h3>Lightning Mouse</h3>
+<p>+25 SW per click</p>
+<p>Cost: 500 SW</p>
+</div>
+
+<!-- AUTO CLICKERS -->
+
+<div class="upgrade" id="a1">
+<h3>Pikachu Auto Clicker</h3>
+<p>+1 SW every second</p>
+<p>Cost: 150 SW</p>
+</div>
+
+<div class="upgrade" id="a2">
+<h3>Electric Mouse Army</h3>
+<p>+10 SW every second</p>
+<p>Cost: 1,000 SW</p>
+</div>
+
+<div class="upgrade" id="a3">
+<h3>MEGA Pikachu Factory</h3>
+<p>+100 SW every second</p>
+<p>Cost: 10,000 SW</p>
+</div>
+
+<div class="upgrade" id="u4">
+<h3>Golden Pikachu</h3>
+<p>+100 SW per click</p>
+<p>Cost: 5,000 SW</p>
+</div>
+
+<div class="upgrade" id="u5">
+<h3>MEGA SHEILA</h3>
+<p>+1,000 SW per click</p>
+<p>Cost: 25,000 SW</p>
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+/* SAVE */
+
+let score =
+localStorage.getItem("swScore")
+? parseInt(localStorage.getItem("swScore"))
+: 0;
+
+let clickPower =
+localStorage.getItem("swPower")
+? parseInt(localStorage.getItem("swPower"))
+: 1;
+
+let autoPower =
+localStorage.getItem("swAuto")
+? parseInt(localStorage.getItem("swAuto"))
+: 0;
+
+/* ELEMENTS */
+
+const scoreText =
+document.getElementById("score");
+
+const autoText =
+document.getElementById("autoScore");
+
+const faceButton =
+document.getElementById("faceButton");
+
+const faceImage =
+document.getElementById("faceImage");
+
+/* CLICK SOUND */
+
+const clickSound = new Audio(
+"https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.mp3"
+);
+
+clickSound.volume = 0.4;
+
+/* UPGRADES */
+
+const upgrades = [
+
+{
+id:"u1",
+cost:25,
+power:1,
+type:"click"
+},
+
+{
+id:"u2",
+cost:100,
+power:5,
+type:"click"
+},
+
+{
+id:"u3",
+cost:500,
+power:25,
+type:"click"
+},
+
+{
+id:"a1",
+cost:150,
+power:1,
+type:"auto"
+},
+
+{
+id:"a2",
+cost:1000,
+power:10,
+type:"auto"
+},
+
+{
+id:"a3",
+cost:10000,
+power:100,
+type:"auto"
+},
+
+{
+id:"u4",
+cost:5000,
+power:100,
+type:"click"
+},
+
+{
+id:"u5",
+cost:25000,
+power:1000,
+type:"click"
+}
+
+];
+
+/* FACE CHANGES */
+
+function updateFace(){
+
+if(score >= 5000){
+
+faceImage.src =
+"https://i.ibb.co/h1hT2zFH/image-3.png";
+
+faceButton.style.boxShadow =
+"0 0 50px gold";
+
+}
+
+else if(score >= 100){
+
+faceImage.src =
+"https://i.ibb.co/20GXM2Th/image-2.png";
+
+faceButton.style.boxShadow =
+"0 0 50px cyan";
+
+}
+
+else{
+
+faceImage.src =
+"https://i.ibb.co/ccCDjSQs/image-1.png";
+
+faceButton.style.boxShadow =
+"0 0 50px yellow";
+
+}
+
+}
+
+/* UPDATE */
+
+function updateUI(){
+
+scoreText.innerText =
+Math.floor(score);
+
+autoText.innerText =
+autoPower;
+
+localStorage.setItem(
+"swScore",
+score
+);
+
+localStorage.setItem(
+"swPower",
+clickPower
+);
+
+localStorage.setItem(
+"swAuto",
+autoPower
+);
+
+updateFace();
+
+/* Unlocks */
+
+upgrades.forEach(up=>{
+
+const box =
+document.getElementById(up.id);
+
+if(score >= up.cost){
+
+box.classList.add("unlocked");
+
+}else{
+
+box.classList.remove("unlocked");
+
+}
+
+});
+
+}
+
+/* Particles */
+
+function createParticle(x,y){
+
+const p =
+document.createElement("div");
+
+p.className = "particle";
+
+p.innerText =
+"+" + clickPower + " SW";
+
+p.style.left = x + "px";
+p.style.top = y + "px";
+
+document.body.appendChild(p);
+
+setTimeout(()=>{
+
+p.remove();
+
+},1000);
+
+}
+
+/* CLICK */
+
+faceButton.addEventListener(
+"click",
+(e)=>{
+
+score += clickPower;
+
+/* Sound */
+
+clickSound.currentTime = 0;
+clickSound.play();
+
+createParticle(
+e.clientX,
+e.clientY
+);
+
+updateUI();
+
+}
+);
+
+/* BUY */
+
+upgrades.forEach(up=>{
+
+document
+.getElementById(up.id)
+.addEventListener(
+"click",
+()=>{
+
+if(score >= up.cost){
+
+score -= up.cost;
+
+if(up.type === "click"){
+
+clickPower += up.power;
+
+}
+
+if(up.type === "auto"){
+
+autoPower += up.power;
+
+}
+
+updateUI();
+
+}
+
+}
+);
+
+});
+
+/* AUTO CLICKERS */
+
+setInterval(()=>{
+
+score += autoPower;
+
+updateUI();
+
+},1000);
+
+/* SPARKLES */
+
+for(let i=0;i<50;i++){
+
+const spark =
+document.createElement("div");
+
+spark.className = "spark";
+
+spark.style.left =
+Math.random()*100 + "vw";
+
+spark.style.animationDuration =
+3 + Math.random()*5 + "s";
+
+spark.style.animationDelay =
+Math.random()*5 + "s";
+
+document.body.appendChild(spark);
+
+}
+
+/* START */
+
+updateUI();
+
+</script>
+
+</body>
+</html>
